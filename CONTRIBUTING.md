@@ -137,9 +137,8 @@ We like to have the pull request open as soon as possible, that's a great place 
 
 ### Plan-Linking Convention
 
-If your PR implements a phase of a multi-phase plan in `docs/plans/`, you can
-link the PR to the plan so the **Plan Phase Continuation** workflow automatically
-delegates the next phase to Copilot after merge.
+If your PR implements a phase of a multi-phase plan in `docs/plans/`, link the
+PR to the plan so reviewers can see which phase it completes.
 
 Add one or both of these lines to your PR body:
 
@@ -149,8 +148,7 @@ Phase: N
 ```
 
 - **`Plan:`** — path to the plan file (case-insensitive, relative to repo root)
-- **`Phase:`** — the phase number this PR completes (optional; if omitted the
-  workflow detects the completed phase from the plan's own ✅ markers)
+- **`Phase:`** — the phase number this PR completes (optional)
 
 **Example PR body:**
 
@@ -161,13 +159,8 @@ Plan: docs/plans/udt-support.md
 Phase: 2
 ```
 
-As a fallback the workflow also detects the plan from the **branch name** if
-it follows the convention `plan/<plan-name>/phase-N`
+Branches for plan phases follow the convention `plan/<plan-name>/phase-N`
 (e.g. `plan/udt-support/phase-2`).
-
-When a PR **introduces a new plan file** (adds a `docs/plans/*.md` file), the
-workflow treats the merge as the bootstrap trigger and automatically starts
-Phase 1 — no explicit `Plan:` line is needed.
 
 ## Tips
 
@@ -182,7 +175,7 @@ uv run pytest tests/ -k "test_something" -v
 The repository's GitHub Actions workflows are tested at three levels:
 
 1. **Static Analysis** — [`actionlint`](https://github.com/rhysd/actionlint) runs via pre-commit (which CI also runs) to catch YAML and expression errors.
-2. **Shell Script Unit Tests** — Complex shell logic is extracted into `.github/scripts/` and tested with [Bats](https://github.com/bats-core/bats-core). A custom pytest-bats plugin (`tests/workflows/conftest.py`) collects `.bats` files as pytest items, so they run alongside regular Python tests:
+2. **Shell Script Unit Tests** — Shell logic is tested with [Bats](https://github.com/bats-core/bats-core). A custom pytest-bats plugin (`tests/workflows/conftest.py`) collects `.bats` files as pytest items, so they run alongside regular Python tests:
    ```bash
    # Direct (requires bats installed)
    bats tests/workflows/
@@ -192,15 +185,6 @@ The repository's GitHub Actions workflows are tested at three levels:
    uv run pytest tests/workflows/ -v
    ```
 3. **Convention Checks** — `tests/test_workflow_conventions.py` enforces project-level rules (pinned actions, concurrency groups, `GH_TOKEN`, etc.) via pytest.
-
-### Manual Smoke Tests (workflow_dispatch)
-
-The `Plan Phase Continuation` workflow supports a `workflow_dispatch` trigger
-for manual testing:
-
-1. Go to **Actions** → select the workflow → **Run workflow**.
-2. Enter the plan file path (e.g. `docs/plans/udt-support.md`) and optionally the completed phase number.
-3. Verify the expected comment is posted on the PR.
 
 ## Making a new release
 

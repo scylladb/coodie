@@ -9,9 +9,8 @@
 ## Plan Reference
 
 <!--
-If this PR implements a phase of a multi-phase plan, add a `Plan:` line below.
-The Plan Phase Continuation workflow uses this to automatically delegate the
-next phase to Copilot after merge.
+If this PR implements a phase of a multi-phase plan, add a `Plan:` line below
+so reviewers can find the plan.
 
 Format:
   Plan: docs/plans/<plan-name>.md
