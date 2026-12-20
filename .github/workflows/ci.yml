@@ -5,6 +5,8 @@ on:
     branches:
       - master
   pull_request:
+  # Dispatched by the release-pr job so lint reports on the release PR
+  workflow_dispatch:
   repository_dispatch:
     types: [trigger-main-ci]
 
@@ -48,8 +50,8 @@ jobs:
   #      the GitHub Release, and the jobs below publish to PyPI.
   #
   # The release PR is opened with GITHUB_TOKEN, so pull_request workflows
-  # don't run on it; the test workflows are dispatched on release/next instead
-  # and their checks show up on the PR.
+  # don't run on it; CI and the test workflows are dispatched on release/next
+  # instead and their checks show up on the PR. No PAT is needed.
   release-pr:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/master' && !startsWith(github.event.head_commit.message, 'chore(release):')
@@ -105,7 +107,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for wf in test-unit.yml test-integration.yml test-demos.yml; do
+          for wf in ci.yml test-unit.yml test-integration.yml test-demos.yml; do
             gh workflow run "$wf" --ref release/next
           done
 
