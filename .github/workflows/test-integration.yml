@@ -53,8 +53,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install Dependencies
         run: |
-          uv sync --all-groups
-          uv pip install -e ".[${{ matrix.driver-type }}]"
+          uv sync --locked --all-groups --extra ${{ matrix.driver-type }}
       - name: Run integration tests
         run: uv run pytest -m integration -v --timeout=120 --driver-type=${{ matrix.driver-type }} --cov-report=xml --junitxml=junit.xml -o junit_family=legacy
       - name: Upload coverage to Codecov

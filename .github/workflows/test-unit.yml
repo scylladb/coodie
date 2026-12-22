@@ -41,8 +41,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install Dependencies
         run: |
-          uv sync --all-groups
-          uv pip install -e ".[scylla]"
+          uv sync --locked --all-groups --extra scylla
       - name: Install bats (Linux only)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y bats
