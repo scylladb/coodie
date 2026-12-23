@@ -49,11 +49,11 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
+          version: "0.13.15"
           python-version: ${{ matrix.python-version }}
       - name: Install Dependencies
         run: |
-          uv sync --all-groups
-          uv pip install -e ".[${{ matrix.driver-type }}]"
+          uv sync --locked --all-groups --extra ${{ matrix.driver-type }}
       - name: Run integration tests
         run: uv run pytest -m integration -v --timeout=120 --driver-type=${{ matrix.driver-type }} --cov-report=xml --junitxml=junit.xml -o junit_family=legacy
       - name: Upload coverage to Codecov
