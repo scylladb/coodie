@@ -8,6 +8,20 @@
   ],
   "commitBodyTable": true,
   "minimumReleaseAge": "7 days",
+  "customManagers": [
+    {
+      "description": "uv version pinned on astral-sh/setup-uv steps",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uses: astral-sh/setup-uv@\\S+[^\\n]*\\n\\s+with:\\n\\s+version: \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "uv",
+      "datasourceTemplate": "pypi"
+    }
+  ],
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": [
